@@ -1,13 +1,31 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8" />
   <title>Camera Capture Demo</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="stylesheet" href="/static/style.css">
 </head>
+
 <body>
   <h1>Camera Capture</h1>
+  <div class="global-controls" style="text-align:center; padding: 10px;">
+    <label for="filter-select">Select Filter: </label>
+    <select id="filter-select">
+      <option value="none">None (Original)</option>
+      <option value="grayscale">Grayscale Conversion</option>
+      <option value="gaussian">Gaussian Blur</option>
+      <option value="median">Median Blur</option>
+      <option value="sobel">Sobel Edge Detection (X Direction)</option>
+      <option value="laplacian">Laplacian Edge Detection</option>
+      <option value="sharpening">Sharpening Filter</option>
+      <option value="bilateral">Bilateral Filter</option>
+      <option value="thresholding">Thresholding (Binary)</option>
+      <option value="erosion">Erosion</option>
+      <option value="dilation">Dilation</option>
+    </select>
+  </div>
   <div class="container">
     <!-- Column 1 -->
     <div class="cam-col" id="col-1">
@@ -19,8 +37,12 @@
       </div>
 
       <div class="video-box">
-        <img id="video-1" src="" alt="camera1 stream"/>
+        <img id="video-1" src="" alt="camera1 stream" />
         <button class="capture-btn" aria-label="Capture" onclick="capture(1)">&#128247;</button>
+      </div>
+      <div class="export-control" style="margin-bottom: 8px;">
+        <input type="checkbox" id="export-1">
+        <label for="export-1">Export</label>
       </div>
 
       <div class="image-box">
@@ -45,8 +67,12 @@
       </div>
 
       <div class="video-box">
-        <img id="video-2" src="" alt="camera2 stream"/>
+        <img id="video-2" src="" alt="camera2 stream" />
         <button class="capture-btn" aria-label="Capture" onclick="capture(2)">&#128247;</button>
+      </div>
+      <div class="export-control" style="margin-bottom: 8px;">
+        <input type="checkbox" id="export-2">
+        <label for="export-2">Export</label>
       </div>
 
       <div class="image-box">
@@ -64,4 +90,5 @@
 
   <script src="/static/main.js"></script>
 </body>
+
 </html>
